@@ -2,34 +2,32 @@
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "CaptureMomentsDynamoDBAccess",
+      "Sid": "MarketTransactions",
       "Effect": "Allow",
-      "Action": [
-        "dynamodb:DescribeTable",
-        "dynamodb:GetItem",
-        "dynamodb:PutItem",
-        "dynamodb:UpdateItem",
-        "dynamodb:DeleteItem",
-        "dynamodb:Query",
-        "dynamodb:Scan",
-        "dynamodb:TransactWriteItems"
-      ],
+      "Action": ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:ConditionCheckItem"],
+      "Resource": "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_market"
+    },
+    {
+      "Sid": "MarketIndexes",
+      "Effect": "Allow",
+      "Action": "dynamodb:Query",
       "Resource": [
-        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_users",
-        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_users/index/*",
-        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_photographers",
-        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_photographers/index/*",
-        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_availability",
-        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_availability/index/*",
-        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_bookings",
-        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_bookings/index/*"
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_market/index/kind-index",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_market/index/client-index",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_market/index/artist-index"
       ]
     },
     {
-      "Sid": "PublishCaptureMomentsBookingNotifications",
+      "Sid": "BookingEvents",
       "Effect": "Allow",
-      "Action": ["sns:Publish"],
+      "Action": "sns:Publish",
       "Resource": "arn:aws:sns:REGION:ACCOUNT_ID:capture-moments-booking-notifications"
+    },
+    {
+      "Sid": "ApplicationStreams",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:REGION:ACCOUNT_ID:log-group:/capture-moments/prod:log-stream:*"
     }
   ]
 }

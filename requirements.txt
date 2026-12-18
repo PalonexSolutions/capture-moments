@@ -7,3 +7,7 @@ WTForms>=3.2,<4.0
 pytest>=8.3,<9.0
 moto[dynamodb,sns]>=5.0,<6.0
 gunicorn>=23.0,<24.0
+Flask-Login>=0.6.3,<0.7
+Flask-Limiter>=3.8,<5
+watchtower>=3.3,<4
+tzdata>=2024.1

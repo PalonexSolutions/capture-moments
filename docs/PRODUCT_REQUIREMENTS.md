@@ -31,9 +31,9 @@ Manual photographer booking creates scheduling conflicts, fragmented customer/pr
 4. Review and manage booking records where operationally necessary.
 
 ## 4. Booking lifecycle
-`pending → confirmed | rejected | cancelled → completed`
+`PENDING → CONFIRMED → COMPLETED`
 
-A client may cancel a pending booking and, subject to the configured cancellation rule, a confirmed booking before its start time. A photographer may accept or reject pending requests. A booking cannot be confirmed if its photographer/time slot is no longer available. All transitions are validated on the server.
+Pending requests can also be rejected. A client may cancel a pending booking and, a confirmed booking before its start time. A photographer may accept or reject pending requests. A booking cannot be confirmed if its photographer/time slot is no longer available. All transitions are validated on the server.
 
 ## 5. Data requirements
 - Users: identity, normalized email, password hash, role, account status, created/updated timestamps.
@@ -60,4 +60,8 @@ A client may cancel a pending booking and, subject to the configured cancellatio
 - DynamoDB persistence works against DynamoDB Local and is configured to target AWS DynamoDB without application rewrites.
 - IAM least-privilege permissions and CloudWatch logging/monitoring approach are documented.
 - Tests cover the critical workflows and security boundaries.
-- The app starts locally from documented commands and is pushed to GitHub.
+- The app starts locally from documented commands and is distributed through the main branch.
+
+## 8. Local product decisions
+
+Packages apply to the full selected slot. Prices are whole rupees. The eight categories are fixed. Completed booking totals measure booked value, independent of payment collection. Reviews require a completed booking. Weekly schedules generate up to twelve specific sessions at a time. Blocking a date hides open sessions and requires resolving existing holds first.
