@@ -1,0 +1,35 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CaptureMomentsDynamoDBAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:TransactWriteItems"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_users",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_users/index/*",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_photographers",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_photographers/index/*",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_availability",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_availability/index/*",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_bookings",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/capture_moments_prod_bookings/index/*"
+      ]
+    },
+    {
+      "Sid": "PublishCaptureMomentsBookingNotifications",
+      "Effect": "Allow",
+      "Action": ["sns:Publish"],
+      "Resource": "arn:aws:sns:REGION:ACCOUNT_ID:capture-moments-booking-notifications"
+    }
+  ]
+}
